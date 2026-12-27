@@ -1,5 +1,6 @@
 package ru.example.quizdnd
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
 import android.widget.TextView
@@ -132,14 +133,13 @@ class QuizActivity : AppCompatActivity() {
         if (currentIndex < questionList.size) {
             showQuestion()
         } else {
-            tvCounter.text = "Квест завершён!"
+            val intent = Intent(this, ResultActivity::class.java)
 
-            tvQuestion.text =
-                "Правильных ответов: $score из ${questionList.size}"
+            intent.putExtra("score", score)
+            intent.putExtra("totalQuestions", questionList.size)
 
-            optionButtons.forEach {
-                it.isEnabled = false
-            }
+            startActivity(intent)
+            finish()
         }
     }
 }
